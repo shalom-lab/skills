@@ -69,13 +69,17 @@ $marker
 "@
 
 $existing = if (Test-Path $agentsMd) { Get-Content -LiteralPath $agentsMd -Raw -ErrorAction SilentlyContinue } else { "" }
+function Write-Utf8NoBom([string]$Path, [string]$Text) {
+  $utf8 = New-Object System.Text.UTF8Encoding $false
+  [System.IO.File]::WriteAllText($Path, $Text.TrimEnd() + "`n", $utf8)
+}
 if ([string]::IsNullOrWhiteSpace($existing)) {
-  Set-Content -LiteralPath $agentsMd -Value $block.Trim() -Encoding UTF8
+  Write-Utf8NoBom $agentsMd $block.Trim()
 } elseif ($existing -match [regex]::Escape($marker)) {
   $updated = [regex]::Replace($existing, "(?s)$marker.*?$marker", $block.Trim())
-  Set-Content -LiteralPath $agentsMd -Value $updated.TrimEnd() -Encoding UTF8
+  Write-Utf8NoBom $agentsMd $updated
 } else {
-  Set-Content -LiteralPath $agentsMd -Value ($existing.TrimEnd() + "`r`n`r`n" + $block.Trim()) -Encoding UTF8
+  Write-Utf8NoBom $agentsMd ($existing.TrimEnd() + "`r`n`r`n" + $block.Trim())
 }
 
 Write-Host "Done. Source of truth: $Root"
