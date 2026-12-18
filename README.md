@@ -14,7 +14,7 @@
 
 | 目录 | 简介 |
 |------|------|
-| [UIUX](UIUX/) | 贴近习惯、字少、排版、Hover 次要操作、icon+title、颜色映射、异步 Toast 队列、GitHub 数据仓右上角外链等 |
+| [UIUX](UIUX/) | 贴近习惯、字少、排版、Hover 次要操作、icon+title、颜色映射、异步 Toast、GitHub 数据仓外链；对外站顶部分享 Modal + SEO/社交 meta 等 |
 
 入口：`rules.md` — 做界面时一直要守的偏好（Cursor 落盘可用 `.mdc` 链同一文件）。
 

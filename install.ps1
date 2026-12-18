@@ -56,30 +56,22 @@ Write-Host "Ensuring Codex AGENTS.md points at UIUX..."
 Ensure-Parent $agentsMd
 $uiuxAbs = (Resolve-Path $UiuxSrc).Path
 $marker = "<!-- skills-repo-uiux -->"
-$block = @"
-$marker
-## UIUX
+$templatePath = Join-Path $Root "codex-agents.uiux.md"
+$block = ([System.IO.File]::ReadAllText($templatePath)).Replace("__UIUX_ABS__", $uiuxAbs).Trim()
 
-做界面 / 交互 / 前端时，遵守本机技能仓中的 UI 偏好（与 Cursor 共用同一文件）：
-
-$uiuxAbs
-
-改那一份即可；勿在 Codex rules/*.rules 里写界面偏好（那边是命令执行策略）。
-$marker
-"@
-
-$existing = if (Test-Path $agentsMd) { Get-Content -LiteralPath $agentsMd -Raw -ErrorAction SilentlyContinue } else { "" }
+$utf8 = New-Object System.Text.UTF8Encoding $false
+$existing = if (Test-Path $agentsMd) { [System.IO.File]::ReadAllText($agentsMd) } else { "" }
 function Write-Utf8NoBom([string]$Path, [string]$Text) {
-  $utf8 = New-Object System.Text.UTF8Encoding $false
-  [System.IO.File]::WriteAllText($Path, $Text.TrimEnd() + "`n", $utf8)
+  $enc = New-Object System.Text.UTF8Encoding $false
+  [System.IO.File]::WriteAllText($Path, $Text.TrimEnd() + "`n", $enc)
 }
 if ([string]::IsNullOrWhiteSpace($existing)) {
-  Write-Utf8NoBom $agentsMd $block.Trim()
+  Write-Utf8NoBom $agentsMd $block
 } elseif ($existing -match [regex]::Escape($marker)) {
-  $updated = [regex]::Replace($existing, "(?s)$marker.*?$marker", $block.Trim())
+  $updated = [regex]::Replace($existing, "(?s)$marker.*?$marker", $block)
   Write-Utf8NoBom $agentsMd $updated
 } else {
-  Write-Utf8NoBom $agentsMd ($existing.TrimEnd() + "`r`n`r`n" + $block.Trim())
+  Write-Utf8NoBom $agentsMd ($existing.TrimEnd() + "`r`n`r`n" + $block)
 }
 
 Write-Host "Done. Source of truth: $Root"

@@ -3,7 +3,8 @@ description: >-
   Personal UI/UX preferences: minimal but tasteful, user-habit-first,
   modest radius, hover for secondary actions, compact icon+title tips,
   color-map categories, custom modal/toast (never alert), GitHub
-  data-store top-right link, one-step flows, no tech jargon in UI.
+  data-store top-right link, public pages share + SEO/social meta,
+  one-step flows, no tech jargon in UI.
 globs: "**/*.{tsx,jsx,vue,html,css,scss}"
 alwaysApply: false
 ---
@@ -25,6 +26,7 @@ alwaysApply: false
 | **观感** | 展示类可用颜色等映射分类；圆角克制、少套娃卡片 |
 | **反馈** | 自定义 Modal/Toast；敏感操作二次确认；写仓等异步 + Toast 队列，别干等 |
 | **外链** | GitHub 当数据仓时，主界面右上角尽量给仓库入口 |
+| **对外** | 公开站 / GitHub Pages：顶部合适位置分享 + `<head>` SEO / 社交 meta 一次写好 |
 
 ## 原则
 
@@ -68,6 +70,16 @@ alwaysApply: false
 - 与 BYOK Settings 里「repo 输入框旁 Octocat」不冲突：那边是**配置时**跳转；这里是**主界面**随时打开数据仓
 - 有配置就能链就链；没有明确仓库目标时不强行塞图标
 
+## 对外公开页（含 GitHub Pages）
+
+面向外网的站点 / 落地页 / GitHub Pages 等（不是纯本地插件 popup）：
+
+- 页顶 **合适位置**放 **分享**按钮 / icon（常见在顶栏一侧；**不强制右上角**，按布局舒服即可，`title` 可写「分享」）
+- 点击后弹出自定义 **Modal**（禁止 `alert`），里面列出各平台的分享入口 / 分享链接（如 X、微信、微博、LinkedIn、复制链接等，按产品需要取舍）；一点即分享或复制，别让用户自己抠地址栏
+- 若同顶栏还有「数据仓 Octocat」，两者放一起也行，图标区分清楚、别挤成一团
+- **`<head>` 一次写好**：基础 SEO（`title`、`description`、`canonical` 等）+ 社交预览（Open Graph / Twitter Card 等 `og:*`、`twitter:*`，含标题、描述、图、url）；缺图就用项目默认分享图，别留空 meta
+- SPA 若路由变页面语义，同步更新 document title / 必要 meta（或等价方案），避免分享卡片还是首页文案
+
 ## 自检清单
 
 实现或改 UI 前过一遍：
@@ -85,3 +97,4 @@ alwaysApply: false
 - [ ] 是否用了 `alert`/`confirm`/`prompt`？→ 必须换成自定义 Modal / Toast
 - [ ] UI 文案是否夹带技术细节？长说明是否该进 README？
 - [ ] 若用 GitHub 当数据仓，主界面右上角是否有可点的仓库外链？（未配置则隐藏）
+- [ ] 对外公开页：顶部合适位置有分享 → Modal 里各平台分享链接？`<head>` SEO + 社交 meta 是否齐全？
