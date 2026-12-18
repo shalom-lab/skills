@@ -6,6 +6,7 @@
 
 | 目录 | 简介 |
 |------|------|
+| [launch-kit](launch-kit/SKILL.md) | 说「来套宣发」准备中英产品宣发包。支持「盘点宣发」「更新宣发」。见[交付清单](launch-kit/rules.md) |
 | [BYOK](BYOK/) | 密钥只放 `localStorage`：扁平键名、Settings（popup Tab / Octocat）、启动自动读 |
 
 入口：`SKILL.md` — 特定场景才启用的做法（碰到才跟）。
@@ -24,6 +25,7 @@
 
 | 类型 | 本源 | Cursor | Codex |
 |------|------|--------|--------|
+| **Skill** | `launch-kit/SKILL.md` | `~/.cursor/skills/launch-kit` → 本源 | `~/.agents/skills/launch-kit` → 本源 |
 | **Skill** | `BYOK/SKILL.md` | `~/.cursor/skills/byok` → 链到本源 | `~/.agents/skills/byok` → 链到本源 |
 | **Rule** | `UIUX/rules.md` | `~/.cursor/rules/uiux.mdc` → 链到本源 | `~/.codex/AGENTS.md` 引用本源 |
 
@@ -38,7 +40,9 @@
 .\install.ps1
 ```
 
-会做：`byok` 联到 Cursor + Codex skills、`uiux.mdc` 链/拷到 Cursor rules、并在 `~/.codex/AGENTS.md` 挂上 UIUX 路径。
+只安装或核对双语宣发包可执行 `.\install.ps1 -LaunchKitOnly`，不会改动其它技能与规则。
+
+完整安装会将 `launch-kit` 与 `byok` 联到 Cursor + Codex skills、`uiux.mdc` 链/拷到 Cursor rules、并在 `~/.codex/AGENTS.md` 挂上 UIUX 路径。
 
 - **BYOK**：目录联接，改本源即时两边生效  
 - **UIUX**：有符号链接权限则即时；否则脚本会复制，改完需再跑一次安装（或开 Windows「开发人员模式」后再装成真链接）

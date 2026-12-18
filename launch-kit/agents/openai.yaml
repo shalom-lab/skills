@@ -1,0 +1,4 @@
+interface:
+  display_name: "中英双语宣发包"
+  short_description: "中英文宣发文章、X 推文、README、GitHub Pages、截图与配音视频"
+  default_prompt: "用 $launch-kit 先说明产品特色、定位和主次卖点，等我确认后再制作中英双语宣发包，配音使用适合内容的非默认 Edge TTS 音色。"

@@ -1,7 +1,30 @@
 # One-shot: link this repo into Cursor + Codex skill/rule slots.
 # Run from repo root:  .\install.ps1
+param([switch]$LaunchKitOnly)
 $ErrorActionPreference = "Stop"
 $Root = $PSScriptRoot
+
+# Launch Kit is shared by both clients. Never replace an unrelated installation.
+$launchKit = Join-Path $Root "launch-kit"
+foreach ($file in @("SKILL.md", "rules.md")) {
+  if (-not (Test-Path -LiteralPath (Join-Path $launchKit $file) -PathType Leaf)) { throw "Missing launch-kit/$file" }
+}
+foreach ($client in @(".agents", ".cursor")) {
+  $parent = Join-Path $env:USERPROFILE "$client\skills"
+  $link = Join-Path $parent "launch-kit"
+  $current = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
+  if ($current) {
+    if ($current.LinkType -ne "Junction" -or @($current.Target)[0] -ne $launchKit) {
+      throw "Existing path has another target: $link"
+    }
+  } else {
+    if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
+    New-Item -ItemType Junction -Path $link -Target $launchKit | Out-Null
+  }
+  Write-Host "Launch Kit: $link -> $launchKit"
+}
+if ($LaunchKitOnly) { return }
+
 $ByokSrc = Join-Path $Root "BYOK"
 $UiuxSrc = Join-Path $Root "UIUX\rules.md"
 
